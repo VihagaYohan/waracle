@@ -56,7 +56,7 @@ class _CakeListBody extends StatelessWidget {
 
   Future<void> _onRefresh(BuildContext context) async {
     final bloc = context.read<CakeListBloc>();
-    bloc.add(const LoadCakeList());
+    bloc.add(const RefreshCakeList());
     await bloc.stream.firstWhere(
       (s) =>
           s.status == CakeListStatus.success ||
