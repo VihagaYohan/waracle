@@ -3,21 +3,26 @@ import 'package:http/http.dart' as http;
 
 // models
 import 'package:cake_it_app/src/data/models/cake.dart';
+// core
+import 'package:cake_it_app/src/core/constants/api_constants.dart';
+import 'package:cake_it_app/src/core/errors/exceptions.dart';
+import 'package:cake_it_app/src/core/network/app_http_client.dart';
 
 class CakeRepository {
-  static const String _cakeListUrl =
-      'https://gist.githubusercontent.com/hart88/79a65d27f52cbb74db7df1d200c4212b/raw/ebf57198c7490e42581508f4f40da88b16d784ba/cakeList';
+  CakeRepository({AppHttpClient? client}) : _client = client ?? AppHttpClient();
+
+  final AppHttpClient _client;
 
   Future<List<Cake>> fetchCakes() async {
-    final response = await http.get(Uri.parse(_cakeListUrl));
+    final response = await _client.get(Uri.parse(ApiConstants.cakeListUrl));
 
     if (response.statusCode == 200) {
-      final List<dynamic> cakeJsonList = json.decode(response.body);
-      return cakeJsonList
+      final List<dynamic> decoded = json.decode(response.body);
+      return decoded
           .map((json) => Cake.fromJson(json as Map<String, dynamic>))
           .toList();
-    } else {
-      throw Exception("Failed to load cakes (HTTP ${response.statusCode})");
     }
+
+    throw ServerException(response.statusCode);
   }
 }
