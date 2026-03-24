@@ -16,13 +16,16 @@ class CakeListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Hero(
-        tag: 'cake-image-${cake.title}',
-        child: CircleAvatar(
-          backgroundImage: NetworkImage(cake.imageUrl),
-          onBackgroundImageError: (_, __) {},
-          child: cake.imageUrl.isEmpty ? const Icon(Icons.cake) : null,
-        ),
-      ),
+          tag: 'cake-image-${cake.title}',
+          child: CircleAvatar(
+            backgroundImage: ResizeImage(
+              NetworkImage(cake.imageUrl),
+              width: 80,
+              height: 80,
+            ),
+            onBackgroundImageError: (_, __) {},
+            child: cake.imageUrl.isEmpty ? const Icon(Icons.cake) : null,
+          )),
       title: Text(cake.title),
       subtitle:
           Text(cake.description, maxLines: 2, overflow: TextOverflow.ellipsis),

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 
 // models
 import 'package:cake_it_app/src/data/models/cake.dart';
